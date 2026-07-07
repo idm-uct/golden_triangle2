@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDM — Institute of Infectious Disease and Molecular Medicine</title>
+<style>
+  /* =========================================================
+     IDM BRAND COLOURS — edit here only
+     Source: IDM Corporate Identity, September 2022
+     ========================================================= */
+  :root {
+    /* Key colours */
+    --blue1: #002A6D;   --blue1-text: #ffffff;
+    --blue2: #87bdff;   --blue2-text: #002A6D;
+    /* Contrast colours */
+    --blue3: #4d7ab2;   --blue3-text: #ffffff;
+    --teal:  #99cccc;   --teal-text:  #002A6D;
+    /* Accent colours */
+    --violet: #6258cc;  --violet-text: #ffffff;
+    --yellow: #e3aa12;  --yellow-text: #002A6D;
+
+    /* Page */
+    --page-bg: #ffffff;
+    --surface: #f4f6fa;
+    --border: #dde3ee;
+    --border-strong: #b0bcd4;
+    --text-primary: #002A6D;
+    --text-secondary: #4d7ab2;
+    --text-muted: #7a90b0;
+  }
+
+  /* =========================================================
+     RESET & BASE
+     ========================================================= */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--page-bg);
+    font-family: "Avenir Next", "Avenir", Calibri, "Calibri Light", Arial, sans-serif;
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* =========================================================
+     HEADER — IDM branding bar (top)
+     ========================================================= */
+  .idm-header {
+    background: var(--blue1);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .idm-header .title-block { color: #fff; }
+  .idm-header .title-block h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .idm-header .title-block p {
+    font-size: 12px;
+    opacity: .75;
+    margin-top: 2px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .idm-logo-text {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: .06em;
+  }
+
+  /* =========================================================
+     MAIN CONTENT
+     ========================================================= */
+  .main { flex: 1; padding: 28px 32px; max-width: 800px; margin: 0 auto; width: 100%; }
+
+  /* Breadcrumb */
+  #crumbs {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    letter-spacing: .01em;
+  }
+  .crumb { cursor: pointer; color: var(--blue3); font-weight: 600; }
+  .crumb:hover { text-decoration: underline; }
+  .sep { color: var(--text-muted); }
+  .current { color: var(--blue1); font-weight: 700; }
+
+  /* Stage */
+  #stage { position: relative; min-height: 420px; }
+
+  /* Bubbles */
+  .bubble {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    padding: 10px;
+    box-shadow: 0 2px 8px rgba(0,42,109,.12);
+  }
+  .bubble:hover { transform: scale(1.05); box-shadow: 0 6px 18px rgba(0,42,109,.22); }
+  .bubble:active { transform: scale(0.97); }
+
+  /* Profile cards */
+  .exec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    padding-top: 8px;
+  }
+  .exec-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 14px 16px;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .exec-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,42,109,.14);
+    border-color: var(--blue3);
+  }
+  .exec-photo {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+    border: 3px solid var(--blue2);
+    background: var(--border);
+  }
+  .exec-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue1);
+    line-height: 1.3;
+  }
+  .exec-title {
+    font-size: 11.5px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+  .exec-link {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--blue3);
+    font-weight: 600;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+
+  /* Leaf placeholder */
+  .leaf-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 380px;
+    gap: 16px;
+    text-align: center;
+  }
+  .leaf-bubble {
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-shadow: 0 2px 10px rgba(0,42,109,.15);
+  }
+  .leaf-msg {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 360px;
+  }
+  .btn {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: 2px solid var(--blue3);
+    background: white;
+    color: var(--blue3);
+    cursor: pointer;
+    letter-spacing: .02em;
+    transition: background .12s, color .12s;
+  }
+  .btn:hover { background: var(--blue3); color: #fff; }
+
+  /* =========================================================
+     FOOTER — IDM branding bar (bottom)
+     ========================================================= */
+  .idm-footer {
+    background: #fff;
+    border-top: 1px solid var(--border);
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .idm-footer .uct {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .idm-footer .idm-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue1);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BRANDING BAR -->
+<header class="idm-header">
+  <div class="title-block">
+    <h1>IDM at a glance</h1>
+    <p>Institute of Infectious Disease and Molecular Medicine — UCT</p>
+  </div>
+  <div class="idm-logo-text">IDM</div>
+</header>
+
+<div class="main">
+  <div id="crumbs"></div>
+  <div id="stage"></div>
+</div>
+
+<!-- BOTTOM BRANDING BAR -->
+<footer class="idm-footer">
+  <span class="uct">University of Cape Town</span>
+  <span class="idm-tag">Institute of Infectious Disease and Molecular Medicine</span>
+</footer>
+
+<script>
+/* =========================================================
+   CONTENT DATA — edit nodes here
+   ========================================================= */
+const DATA = {
+  idm: {
+    title: "IDM",
+    subtitle: "the golden triangle",
+    children: ["directorate","researchers","platforms"]
+  },
+  directorate: {
+    title: "IDM directorate",
+    subtitle: "support system",
+    color: "blue3",
+    children: ["executive","ops_team","ent_team"]
+  },
+  researchers: {
+    title: "IDM researchers",
+    subtitle: "research groups",
+    color: "teal",
+    children: ["full","associate","fellows","affiliate","adjunct"]
+  },
+  platforms: {
+    title: "Core tech platforms",
+    subtitle: "shared infrastructure",
+    color: "violet",
+    children: ["bsl3","biorepo","flow","trans_hub","mol_phen","microscopy","bioinfo","histology","mil"]
+  },
+  executive: {
+    title: "Executive",
+    profiles: true,
+    parentColor: "blue3",
+    people: [
+      { name:"Professor Digby Warner", title:"Director",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/Digby_Warner.jpg",
+        url:"https://idm.uct.ac.za/contacts/digby-warner" },
+      { name:"Professor Wendy Burgers", title:"Deputy Director: Research",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/wendy-burgers-hi-res.png",
+        url:"https://idm.uct.ac.za/contacts/wendy-burgers" },
+      { name:"Dr Christle de Beer", title:"Deputy Director: Enterprise",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/Directorate%20-%20Christle%20de%20Beer.jpg",
+        url:"https://idm.uct.ac.za/contacts/christle-de-beer" },
+      { name:"Ms Selisha Naidoo", title:"Health and Safety, Biosafety & Facilities Manager",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/Directorate%20-%20Selisha%20Naidoo_0.jpg",
+        url:"https://idm.uct.ac.za/contacts/selisha-naidoo-0" }
+    ]
+  },
+  ops_team: {
+    title: "Operations team",
+    profiles: true,
+    parentColor: "blue3",
+    people: [
+      { name:"Ms Rayaana Fredericks", title:"Operations Manager",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/Directorate%20-%20Rayaana%20Fredericks.jpg",
+        url:"https://idm.uct.ac.za/contacts/rayaana-fredericks" },
+      { name:"Ms Fadwah Booley", title:"Senior Technical Officer",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/Directorate%20-%20Fadwah%20Booley.jpg",
+        url:"https://idm.uct.ac.za/contacts/fadwah-booley" },
+      { name:"Ms Nombuso Yende", title:"IDM Compliance Coordinator",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-9392.jpg",
+        url:"https://idm.uct.ac.za/contacts/nombuso-yende" },
+      { name:"Ms Fiona Mulaudzi", title:"Technical Officer — IDM Laboratory",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-9878.jpg",
+        url:"https://idm.uct.ac.za/contacts/fiona-mulaudzi" },
+      { name:"Mrs Mufeeda Kassiem", title:"Administrative Assistant and Reception",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-9759.jpg",
+        url:"https://idm.uct.ac.za/contacts/mufeeda-kassiem" },
+      { name:"Mr Mzoxolo Charlton Batyi", title:"Laboratory Assistant",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-8445.jpg",
+        url:"https://idm.uct.ac.za/contacts/mzoxolo-chelton-batyi" },
+      { name:"Ms Phumla Bhewuza", title:"Laboratory Assistant",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-8618.jpg",
+        url:"https://idm.uct.ac.za/contacts/phumla-bhewuza" },
+      { name:"Mr Dominic Godfrey", title:"Laboratory Assistant",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-8527.jpg",
+        url:"https://idm.uct.ac.za/contacts/dominic-godfrey" },
+      { name:"Ms Londeka Jiya", title:"Laboratory Assistant",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-8414.jpg",
+        url:"https://idm.uct.ac.za/contacts/londie-jiya" },
+      { name:"Mr Mmuso Mosenye", title:"Laboratory Assistant",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-8382.jpg",
+        url:"https://idm.uct.ac.za/contacts/mmuso-mosenye" },
+      { name:"Mr Athi Penze", title:"Laboratory Assistant",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-8607.jpg",
+        url:"https://idm.uct.ac.za/contacts/athi-penze" }
+    ]
+  },
+  ent_team: {
+    title: "Enterprise team",
+    profiles: true,
+    parentColor: "blue3",
+    people: [
+      { name:"Ms Sarah Donlin", title:"Project Manager",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-9615.jpg",
+        url:"https://idm.uct.ac.za/contacts/sarah-donlin" },
+      { name:"Ms Yulisha Naidoo", title:"Research Visibility Officer",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-9928.jpg",
+        url:"https://idm.uct.ac.za/contacts/yulisha-naidoo" },
+      { name:"Ms Andruween Kadalie", title:"Program Coordinator",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-9823.jpg",
+        url:"https://idm.uct.ac.za/contacts/andruween-kadalie" },
+      { name:"Miss Karabo Mbele", title:"Research Administration and Communications Officer",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-0017.jpg",
+        url:"https://idm.uct.ac.za/contacts/karabo-mbele" },
+      { name:"Ms Zama Murphy", title:"HR Business Partner",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-8893.jpg",
+        url:"https://idm.uct.ac.za/contacts/murphy-zama" },
+      { name:"Mr Yamkela Mfaku", title:"Administrator",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-9915.jpg",
+        url:"https://idm.uct.ac.za/contacts/yamkela-mfaku" },
+      { name:"Mrs Mufeeda Kassiem", title:"Administrative Assistant and Reception",
+        photo:"https://idm.uct.ac.za/sites/default/files/styles/square_med/public/contacts/migalvanasphotography-8k-img-9759.jpg",
+        url:"https://idm.uct.ac.za/contacts/mufeeda-kassiem" }
+    ]
+  },
+  full:       { title:"Full members",            leaf:true, parentColor:"teal"   },
+  associate:  { title:"Associate members",       leaf:true, parentColor:"teal"   },
+  fellows:    { title:"IDM fellows",             leaf:true, parentColor:"teal"   },
+  affiliate:  { title:"Affiliate members",       leaf:true, parentColor:"teal"   },
+  adjunct:    { title:"Adjunct members",         leaf:true, parentColor:"teal"   },
+  bsl3:       { title:"BSL III",                 leaf:true, parentColor:"violet" },
+  biorepo:    { title:"Biorepository",           leaf:true, parentColor:"violet" },
+  flow:       { title:"Flow cytometry",          leaf:true, parentColor:"violet" },
+  trans_hub:  { title:"Translation hub",         leaf:true, parentColor:"violet" },
+  mol_phen:   { title:"Molecular phenotyping",   leaf:true, parentColor:"violet" },
+  microscopy: { title:"Microscopy",              leaf:true, parentColor:"violet" },
+  bioinfo:    { title:"Bioinformatics",          leaf:true, parentColor:"violet" },
+  histology:  { title:"Histology",               leaf:true, parentColor:"violet" },
+  mil:        { title:"Microbial interactions lab", leaf:true, parentColor:"violet" }
+};
+
+/* Colour map — keys match DATA color/parentColor values */
+const css = getComputedStyle(document.documentElement);
+const get = v => css.getPropertyValue(v).trim();
+const COLORS = {
+  blue1:  { bg: get('--blue1'),  text: get('--blue1-text')  },
+  blue2:  { bg: get('--blue2'),  text: get('--blue2-text')  },
+  blue3:  { bg: get('--blue3'),  text: get('--blue3-text')  },
+  teal:   { bg: get('--teal'),   text: get('--teal-text')   },
+  violet: { bg: get('--violet'), text: get('--violet-text') },
+  yellow: { bg: get('--yellow'), text: get('--yellow-text') },
+  gray:   { bg: '#e8edf5',       text: get('--blue1')       }
+};
+
+let path = ["idm"];
+
+function render() {
+  const stage = document.getElementById('stage');
+  const crumbsEl = document.getElementById('crumbs');
+  stage.innerHTML = "";
+  crumbsEl.innerHTML = "";
+
+  // Breadcrumbs
+  path.forEach((key, i) => {
+    const span = document.createElement('span');
+    span.textContent = DATA[key].title;
+    if (i < path.length - 1) {
+      span.className = 'crumb';
+      span.onclick = () => { path = path.slice(0, i + 1); render(); };
+    } else {
+      span.className = 'current';
+    }
+    crumbsEl.appendChild(span);
+    if (i < path.length - 1) {
+      const sep = document.createElement('span');
+      sep.textContent = "›"; sep.className = "sep";
+      crumbsEl.appendChild(sep);
+    }
+  });
+
+  const currentKey = path[path.length - 1];
+  const node = DATA[currentKey];
+
+  /* --- PROFILE CARDS --- */
+  if (node.profiles) {
+    const grid = document.createElement('div');
+    grid.className = "exec-grid";
+    node.people.forEach(p => {
+      const card = document.createElement('div');
+      card.className = "exec-card";
+      card.innerHTML = `
+        <img class="exec-photo" src="${p.photo}" alt="${p.name}">
+        <div class="exec-name">${p.name}</div>
+        <div class="exec-title">${p.title}</div>
+        <div class="exec-link">View profile ↗</div>
+      `;
+      card.onclick = () => window.open(p.url, '_blank', 'noopener');
+      grid.appendChild(card);
+    });
+    stage.appendChild(grid);
+    return;
+  }
+
+  /* --- LEAF PLACEHOLDER --- */
+  if (node.leaf) {
+    const c = COLORS[node.parentColor] || COLORS.gray;
+    const wrap = document.createElement('div');
+    wrap.className = "leaf-wrap";
+    const bub = document.createElement('div');
+    bub.className = "leaf-bubble";
+    bub.style.cssText = `width:130px;height:130px;background:${c.bg};`;
+    bub.innerHTML = `<span style="font-size:13px;font-weight:700;color:${c.text};line-height:1.3;">${node.title}</span>`;
+    const msg = document.createElement('p');
+    msg.className = "leaf-msg";
+    msg.textContent = "No detail mapped yet. Let me know what should live here and we'll add it.";
+    const btn = document.createElement('button');
+    btn.className = "btn";
+    btn.textContent = `Add detail for ${node.title} ↗`;
+    btn.onclick = () => {
+      const name = node.title.replace(/'/g,"");
+      if(typeof sendPrompt === 'function') sendPrompt(`Let's flesh out the detail for ${name} under the IDM diagram.`);
+    };
+    wrap.appendChild(bub);
+    wrap.appendChild(msg);
+    wrap.appendChild(btn);
+    stage.appendChild(wrap);
+    return;
+  }
+
+  /* --- HUB / BUBBLE VIEW --- */
+  const children = node.children;
+  const n = children.length;
+  const size   = n <= 3 ? 148 : n <= 5 ? 118 : 93;
+  const radius = n <= 3 ? 152 : n <= 5 ? 178 : 198;
+  const cx = 360, cy = 205;
+  const totalH = radius * 2 + size + 50;
+
+  const container = document.createElement('div');
+  container.style.cssText = `position:relative;width:100%;height:${totalH}px;`;
+
+  // Centre bubble
+  const cColor = currentKey === 'idm' ? COLORS.blue1 : COLORS[node.color];
+  const centre = document.createElement('div');
+  centre.className = "bubble";
+  centre.style.cssText = `position:absolute;left:${cx-75}px;top:${cy-75}px;width:150px;height:150px;background:${cColor.bg};cursor:default;`;
+  centre.innerHTML = `<div>
+    <div style="font-size:15px;font-weight:700;color:${cColor.text};letter-spacing:.02em;">${node.title}</div>
+    ${node.subtitle ? `<div style="font-size:11px;color:${cColor.text};opacity:.75;margin-top:4px;letter-spacing:.03em;text-transform:uppercase;">${node.subtitle}</div>` : ''}
+  </div>`;
+  container.appendChild(centre);
+
+  // Child bubbles
+  children.forEach((childKey, i) => {
+    const child = DATA[childKey];
+    const angle = (i / n) * 2 * Math.PI - Math.PI / 2;
+    const x = cx + radius * Math.cos(angle);
+    const y = cy + radius * Math.sin(angle);
+    const childColor = COLORS[child.color] || COLORS[node.color] || COLORS[child.parentColor] || COLORS.gray;
+
+    // Connector line
+    const dx = x - cx, dy = y - cy;
+    const fullLen = Math.sqrt(dx*dx + dy*dy);
+    const len = fullLen - size/2 - 75;
+    const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    const line = document.createElement('div');
+    line.style.cssText = `position:absolute;left:${cx}px;top:${cy}px;width:${len}px;height:1px;background:var(--border-strong);opacity:.6;transform-origin:0 0;transform:rotate(${ang}deg) translateX(75px);`;
+    container.appendChild(line);
+
+    // Child bubble
+    const bub = document.createElement('div');
+    bub.className = "bubble";
+    bub.style.cssText = `position:absolute;left:${x-size/2}px;top:${y-size/2}px;width:${size}px;height:${size}px;background:${childColor.bg};`;
+    bub.innerHTML = `<span style="font-size:${size<105?11:12}px;font-weight:700;color:${childColor.text};line-height:1.3;letter-spacing:.01em;">${child.title}</span>`;
+    bub.onclick = () => { path.push(childKey); render(); };
+    container.appendChild(bub);
+  });
+
+  stage.appendChild(container);
+}
+
+render();
+</script>
+</body>
+</html>
